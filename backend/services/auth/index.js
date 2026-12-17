@@ -1,5 +1,5 @@
-import app from './src/app.js'
 import config from './config/config.js'
+import app from './src/app.js'
 import connectDB from './db/db.js'
 
 connectDB();
