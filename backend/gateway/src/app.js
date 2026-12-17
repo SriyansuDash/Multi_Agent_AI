@@ -12,13 +12,13 @@ app.use(cors({
     credentials: true
 }));
 app.use(cookieParser());
-app.use('/auth', proxy(config.AUTH_SERVICE, {
+app.use('/api/auth', proxy(config.AUTH_SERVICE, {
     proxyErrorHandler: (err, res, next) => {
         console.error("Gateway proxy error to Auth Service:", err.message);
         res.status(502).json({ error: "Auth service is unavailable", details: err.message });
     }
 }));
-app.get('/getme', protect,getCurrentUser);
+app.get('/api/getme', protect,getCurrentUser);
 app.get('/', (req, res) => {
     res.json({ message: "This is gateway" });
 });
